@@ -8,6 +8,7 @@ import { Slogan } from '../ui/Slogan';
 import { Mascot, Flower } from '../ui/Logo';
 import { Sparkle } from '../ui/Symbols';
 import { SystemWheel } from './SystemWheel';
+import { PocketAssistantCards } from '@/components/ui/pocket-assistant-cards';
 
 /** Colores de la paleta oficial que rotan en píldoras y carpetas */
 const pill = ['bg-white', 'bg-butter', 'bg-lavender/70', 'bg-cream', 'bg-warm/80'];
@@ -21,7 +22,7 @@ const folder = [
 
 /**
  * TODO LO QUE HAY DENTRO DEL LAB
- * Encabezado + rueda · 1 Resultados · 2 Ruta de clases · 3 Entregables · 4 Por dónde empezar · Franja de cierre
+ * Encabezado + rueda · 1 Resultados · 2 Ruta de clases · 3 Así se ve por dentro · 4 Entregables · 5 Por dónde empezar · Franja de cierre
  * Todo el contenido vive en `lab` (src/content/landing.ts).
  */
 export function Lab() {
@@ -109,9 +110,25 @@ export function Lab() {
           <p className="reveal mt-6 font-display text-lg font-bold text-orange">+ {lab.routeMore}</p>
         </div>
 
-        {/* ── 3 · Lo que te llevas ─────────────────── */}
+        {/* ── 3 · Así se ve por dentro ─────────────── */}
         <div className="mt-24 sm:mt-32">
-          <BlockLabel n="03" text="Lo que te llevas" />
+          <BlockLabel n="03" text="Así se ve por dentro" />
+          <div className="mt-4 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+            <h3 className="reveal font-display text-[clamp(2rem,5.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.035em]">
+              {lab.insideTitle[0]} {lab.insideTitle[1]} <span className="text-orange">{lab.insideTitle[2]}</span>
+            </h3>
+            <p className="reveal text-lg leading-relaxed text-purple/70">{lab.insideSub}</p>
+          </div>
+          <p className="reveal mt-6 text-center font-hand text-2xl text-orange md:text-left">{lab.insideHint}</p>
+          {/* margen superior: las tarjetas suben al sacarlas del bolsillo */}
+          <div className="reveal pt-10">
+            <PocketAssistantCards autoPeek className="!max-w-[960px] !py-0" />
+          </div>
+        </div>
+
+        {/* ── 4 · Lo que te llevas ─────────────────── */}
+        <div className="mt-24 sm:mt-32">
+          <BlockLabel n="04" text="Lo que te llevas" />
           <h3 className="reveal mt-4 font-display text-[clamp(2rem,5.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.035em]">
             {lab.takeawayTitle[0]}
             <br />
@@ -154,10 +171,10 @@ export function Lab() {
           </div>
         </div>
 
-        {/* ── 4 · Por dónde empezar ───────────────── */}
+        {/* ── 5 · Por dónde empezar ───────────────── */}
         <div className="mt-24 grid gap-10 sm:mt-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="reveal">
-            <BlockLabel n="04" text="No tienes que hacerlo todo de golpe" />
+            <BlockLabel n="05" text="No tienes que hacerlo todo de golpe" />
             <h3 className="mt-4 font-display text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1.02] tracking-[-0.035em]">{lab.startTitle}</h3>
             <div className="mt-5 space-y-3 text-lg leading-relaxed text-purple/75">
               {lab.startCopy.map((p) => <p key={p}>{p}</p>)}

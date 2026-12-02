@@ -27,6 +27,9 @@ const config: Config = {
       },
       borderRadius: { brand: '22px' },
       maxWidth: { page: '1200px' },
+      /* Equivalentes de Tailwind 4 que usan componentes externos (pocket-assistant-cards) */
+      boxShadow: { xs: '0 1px 2px 0 rgba(35,0,63,.08)' },
+      backdropBlur: { xs: '2px' },
       keyframes: {
         float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
         spin_slow: { to: { transform: 'rotate(360deg)' } },

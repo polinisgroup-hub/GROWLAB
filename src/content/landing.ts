@@ -78,7 +78,12 @@ export const lab = {
   ],
   routeMore: 'Y nuevas clases se van agregando a Grow Lab.',
 
-  // Bloque 3 — entregables
+  // Bloque 3 — así se ve por dentro (tarjetas de bolsillo; el contenido de cada tarjeta está en components/ui/pocket-assistant-cards.tsx)
+  insideTitle: ['Pídelo.', 'Claude lo prepara.', 'Tú decides.'],
+  insideSub: 'Así se ve el trabajo que vas a aprender a delegar: contenido, automatizaciones y copy listos para usar en tu negocio.',
+  insideHint: 'Saca una tarjeta del bolsillo ↑',
+
+  // Bloque 4 — entregables
   takeawayTitle: ['No terminas con más información.', 'Terminas con cosas hechas.'],
   takeawayIntro: 'Al finalizar las diferentes clases podrás haber construido:',
   takeaways: [
@@ -99,7 +104,7 @@ export const lab = {
     'Tu sistema de ventas',
   ],
 
-  // Bloque 4 — por dónde empezar
+  // Bloque 5 — por dónde empezar
   startTitle: 'Empieza por lo que tu negocio necesita hoy.',
   startCopy: [
     'No necesitas implementar todas las herramientas al mismo tiempo.',

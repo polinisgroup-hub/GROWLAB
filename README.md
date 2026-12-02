@@ -20,6 +20,7 @@ npm run build    # genera el sitio estático en /out
 | Textos de todas las secciones, **Todo lo que hay dentro del Lab** (logros, clases, carpetas, por dónde empezar), para quién es, bio de Natasha, **precio** y qué incluye la oferta | `src/content/landing.ts` |
 | Testimonios (foto, nombre, resultado, texto, etiqueta) | `src/content/testimonials.ts` |
 | Preguntas frecuentes | `src/content/faqs.ts` |
+| Tarjetas de bolsillo "Así se ve por dentro" (ejemplos de lo que Claude prepara) | arrays `CONTENT_DECK`, `FLOW_DECK` y `COPY_DECK` en `src/components/ui/pocket-assistant-cards.tsx` |
 | Rueda del sistema (Canva, Instagram, Productos digitales, Beacons, ManyChat, Email) | `src/content/system.ts` + logos en `public/logos/` |
 
 - **Comunidad / clases en vivo:** están en `offer.includes` con `enabled: false`. Cámbialos a `true` cuando estén confirmados.
@@ -29,7 +30,7 @@ npm run build    # genera el sitio estático en /out
 
 ## Estructura de la landing (funnel)
 
-1. Hero · 2. Problema · 3. Todo lo que hay dentro del Lab (rueda + logros + ruta de clases + lo que te llevas + por dónde empezar) · 4. Para quién es · 5. Natasha · 6. Testimonios · 7. Oferta · 8. FAQ + cierre
+1. Hero · 2. Problema · 3. Todo lo que hay dentro del Lab (rueda + logros + ruta de clases + así se ve por dentro + lo que te llevas + por dónde empezar) · 4. Para quién es · 5. Natasha · 6. Testimonios · 7. Oferta · 8. FAQ + cierre
 
 Incluye pantalla de carga con el trazado del logo (`src/components/ui/Preloader.tsx`) y fondo glow global en los colores de marca (`.glow-bg` en `globals.css`).
 
