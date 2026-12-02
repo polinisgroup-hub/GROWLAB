@@ -14,7 +14,7 @@ export const site = {
     'Aprende a utilizar Claude como parte de tu equipo para crear, organizar, vender y automatizar tu negocio de una manera mucho más inteligente.',
 
   /** Link de compra (Beacons). Todos los botones de compra apuntan aquí. */
-  checkoutUrl: '[LINK DE COMPRA / BEACONS]',
+  checkoutUrl: 'https://shop.beacons.ai/napolinip/24b27c24-aad6-4f57-94e4-91d272224093',
 
   cta: {
     primary: 'Quiero entrar a Grow Lab',

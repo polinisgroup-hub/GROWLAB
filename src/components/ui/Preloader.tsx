@@ -6,8 +6,9 @@ import { site } from '@/content/site';
 /**
  * Pantalla de carga: el logotipo "grow LAB" se dibuja con un trazo y luego se rellena.
  * - La animación es CSS pura (funciona antes de que cargue el JS).
- * - Se oculta cuando la página terminó de cargar (mínimo ~2.4 s para que se vea el trazo).
- * - Si el JS fallara, se oculta sola a los 6 s.
+ * - Se oculta cuando la página terminó de cargar (mínimo ~1.3 s para que se vea el trazo).
+ * - Solo aparece la primera vez por sesión (las siguientes visitas abren directo).
+ * - Si el JS fallara, se oculta sola a los 3.5 s.
  * - Con "reducir movimiento" aparece el logo relleno y se va rápido.
  */
 export function Preloader() {
@@ -16,7 +17,7 @@ export function Preloader() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const minTime = reduced ? 400 : 2400;
+    const minTime = reduced ? 300 : 1300;
     const start = performance.now();
     const finish = () => {
       const wait = Math.max(0, minTime - (performance.now() - start));
@@ -24,13 +25,14 @@ export function Preloader() {
     };
     if (document.readyState === 'complete') finish();
     else window.addEventListener('load', finish, { once: true });
-    const cap = setTimeout(() => setDone(true), 4500);
+    const cap = setTimeout(() => setDone(true), 3000);
     return () => { window.removeEventListener('load', finish); clearTimeout(cap); };
   }, []);
 
   useEffect(() => {
     if (!done) return;
-    const t = setTimeout(() => setGone(true), 700);
+    try { sessionStorage.setItem('gl-seen', '1'); } catch {}
+    const t = setTimeout(() => setGone(true), 450);
     return () => clearTimeout(t);
   }, [done]);
 

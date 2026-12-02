@@ -1,7 +1,6 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useReducedMotion } from "motion/react";
 import {
   type KeyboardEvent,
   type FocusEvent as ReactFocusEvent,
@@ -12,6 +11,19 @@ import {
   useRef,
   useState,
 } from "react";
+
+/** Equivalente ligero de useReducedMotion (antes venía de "motion/react"). */
+function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return reduced;
+}
 
 const DEFAULT_RADIUS = 160;
 const DEFAULT_AUTO_ROTATE_SPEED = 12; // degrees per second

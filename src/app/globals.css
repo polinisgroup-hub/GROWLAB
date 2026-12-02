@@ -16,7 +16,7 @@
 
 @layer components {
   .container-page { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
-  .section { @apply relative py-20 sm:py-28; }
+  .section { @apply relative py-16 sm:py-24 lg:py-28; }
 
   /* Degradados oficiales (Manual v2.2 · 08 Gradient System) */
   .bg-aura-dark {
@@ -85,7 +85,10 @@
 
 /* Fondo glow global (paleta oficial: lavanda, mantequilla, naranja cálido) */
 .glow-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #FFF9F2; }
-.glow-bg span { position: absolute; border-radius: 9999px; filter: blur(90px); will-change: transform; animation: drift 28s ease-in-out infinite alternate; }
+.glow-bg span { position: absolute; border-radius: 9999px; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .glow-bg span { will-change: transform; animation: drift 28s ease-in-out infinite alternate; }
+}
 .glow-bg .g1 { width: 62vmax; height: 62vmax; left: -18vmax; top: -22vmax; background: radial-gradient(circle, rgba(188,172,206,.85), rgba(188,172,206,0) 68%); }
 .glow-bg .g2 { width: 55vmax; height: 55vmax; right: -16vmax; top: 18vh; background: radial-gradient(circle, rgba(255,231,160,.9), rgba(255,231,160,0) 68%); animation-delay: -8s; }
 .glow-bg .g3 { width: 50vmax; height: 50vmax; left: -10vmax; bottom: -20vmax; background: radial-gradient(circle, rgba(255,157,33,.32), rgba(255,157,33,0) 68%); animation-delay: -14s; }
@@ -114,23 +117,24 @@
     radial-gradient(60% 50% at 20% 15%, rgba(188,172,206,.55), transparent 70%),
     radial-gradient(55% 45% at 85% 80%, rgba(255,231,160,.7), transparent 70%),
     #FFF9F2;
-  transition: opacity .6s ease, visibility .6s ease;
-  animation: preloader-failsafe .5s ease 6s forwards;
+  transition: opacity .4s ease, visibility .4s ease;
+  animation: preloader-failsafe .4s ease 3.5s forwards;
 }
 .preloader.is-done { opacity: 0; visibility: hidden; }
 .preloader-logo { width: min(68vw, 380px); height: auto; overflow: visible; }
-.preloader-fill { fill: #23003F; opacity: 0; animation: logo-fill .6s ease 1.3s forwards; }
+.preloader-fill { fill: #23003F; opacity: 0; animation: logo-fill .4s ease .8s forwards; }
+.gl-seen .preloader { display: none; }
 .preloader-stroke {
   fill: none;
   stroke: url(#pl-stroke); stroke-width: 3; vector-effect: non-scaling-stroke;
   stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1; stroke-dashoffset: 1;
   animation:
-    logo-draw 1.15s cubic-bezier(.65,0,.35,1) calc(var(--i) * 70ms) forwards,
-    stroke-out .5s ease 1.5s forwards;
+    logo-draw .75s cubic-bezier(.65,0,.35,1) calc(var(--i) * 25ms) forwards,
+    stroke-out .35s ease .95s forwards;
 }
 .preloader-slogan { display: flex; gap: 10px; font-family: "Space Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(35,0,63,.65); }
-.preloader-slogan span { opacity: 0; transform: translateY(6px); animation: slogan-in .4s ease calc(1.5s + var(--i) * 140ms) forwards; }
+.preloader-slogan span { opacity: 0; transform: translateY(6px); animation: slogan-in .3s ease calc(.75s + var(--i) * 80ms) forwards; }
 
 @keyframes logo-draw { to { stroke-dashoffset: 0; } }
 @keyframes logo-fill { to { opacity: 1; } }

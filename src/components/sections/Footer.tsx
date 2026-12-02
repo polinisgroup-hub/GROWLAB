@@ -3,7 +3,7 @@ import { Logo } from '../ui/Logo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-purple/10 bg-white/40 backdrop-blur pb-28 pt-12 lg:pb-12">
+    <footer className="border-t border-purple/10 bg-white/50 pb-28 pt-12 lg:pb-12">
       <div className="container-page flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <Logo tone="morado" className="h-9 w-auto" />

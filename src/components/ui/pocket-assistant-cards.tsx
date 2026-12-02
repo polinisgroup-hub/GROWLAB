@@ -717,11 +717,11 @@ const PocketAssistantCards = React.forwardRef<HTMLDivElement, PocketAssistantCar
         style={{ fontFamily: "'DM Sans', ui-sans-serif, system-ui, sans-serif" }}
         {...rest}
       >
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
+        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 pt-14 [scrollbar-width:none] sm:px-6 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:p-0 [&::-webkit-scrollbar]:hidden">
           {/* BOLSILLO 1: CONTENIDO */}
           <div
             className={cn(
-              "relative h-[432px] rounded-[20px] border-[3px] transition-shadow duration-200",
+              "relative h-[432px] w-[80%] max-w-[320px] shrink-0 snap-center rounded-[20px] border-[3px] transition-shadow duration-200 md:w-auto md:max-w-none",
               frameBorderClass,
               activeIndex === 0 ? "z-30" : hoveredIndex === 0 ? "z-20" : "z-10"
             )}
@@ -877,7 +877,7 @@ const PocketAssistantCards = React.forwardRef<HTMLDivElement, PocketAssistantCar
           {/* BOLSILLO 2: FLUJOS Y AUTOMATIZACIONES */}
           <div
             className={cn(
-              "relative h-[432px] rounded-[20px] border-[3px] transition-shadow duration-200",
+              "relative h-[432px] w-[80%] max-w-[320px] shrink-0 snap-center rounded-[20px] border-[3px] transition-shadow duration-200 md:w-auto md:max-w-none",
               centerFrameClass,
               activeIndex === 1 ? "z-30" : hoveredIndex === 1 ? "z-20" : "z-10"
             )}
@@ -1013,7 +1013,7 @@ const PocketAssistantCards = React.forwardRef<HTMLDivElement, PocketAssistantCar
           {/* BOLSILLO 3: COPY Y VENTAS */}
           <div
             className={cn(
-              "relative h-[432px] rounded-[20px] border-[3px] transition-shadow duration-200",
+              "relative h-[432px] w-[80%] max-w-[320px] shrink-0 snap-center rounded-[20px] border-[3px] transition-shadow duration-200 md:w-auto md:max-w-none",
               frameBorderClass,
               activeIndex === 2 ? "z-30" : hoveredIndex === 2 ? "z-20" : "z-10"
             )}
