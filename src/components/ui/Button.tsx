@@ -23,7 +23,7 @@ type Props = {
 
 /** CTA reutilizable. Sin `href` apunta al checkout de Beacons. */
 export function Button({ children = site.cta.primary, href = site.checkoutUrl, variant = 'fire', size = 'lg', arrow = true, className = '', external }: Props) {
-  const sizes = { md: 'min-h-[44px] px-5 text-[14px]', lg: 'min-h-[54px] px-7 text-[15px]', xl: 'min-h-[64px] px-9 text-base sm:text-lg' };
+  const sizes = { md: 'min-h-[44px] px-5 text-[14px]', lg: 'min-h-[54px] px-5 text-[14px] sm:px-7 sm:text-[15px]', xl: 'min-h-[60px] px-5 text-[14px] sm:min-h-[64px] sm:px-9 sm:text-lg' };
   const isExternal = external ?? !href.startsWith('#');
   return (
     <a

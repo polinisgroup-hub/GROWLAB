@@ -29,26 +29,99 @@ export const problem = {
   text: 'Grow Lab te enseña a utilizar Claude y herramientas digitales para convertir tareas que hoy haces manualmente en procesos mucho más simples.',
 };
 
-// ── 03 · QUÉ VAS A APRENDER (máx. 12)
-// `icon` es el nombre de un ícono de lucide-react registrado en components/ui/Icon.tsx
-export const learn = {
-  title: 'Todo lo que puedes hacer con Claude dentro de tu negocio.',
-  items: [
-    { icon: 'calendar', title: 'Organiza tu calendario con Claude', text: 'Planifica tu semana, prioridades y agenda.' },
-    { icon: 'users', title: 'Convierte Claude en tu equipo', text: 'Enséñale tu negocio y aprende a delegarle tareas.' },
-    { icon: 'sparkles', title: 'Crea contenido más rápido', text: 'Ideas, guiones, Reels, carruseles, Stories y planificación.' },
-    { icon: 'video', title: 'Edita tus videos con Claude', text: 'Guiones, tomas, B-roll y plan de edición para CapCut.' },
-    { icon: 'palette', title: 'Diseña en minutos con Claude + Canva', text: 'Contenido, presentaciones, carruseles y productos visuales.' },
-    { icon: 'search', title: 'Audita tu Instagram', text: 'Detecta qué mejorar y crea un plan de acción.' },
-    { icon: 'mail', title: 'Automatiza tus emails', text: 'Crea emails, secuencias, newsletters y ventas.' },
-    { icon: 'link', title: 'Haz que tu Beacons venda mejor', text: 'Convierte tu link en bio en una página estratégica.' },
-    { icon: 'message', title: 'Vende por WhatsApp con Claude', text: 'Crea mensajes, follow-ups y respuestas a objeciones.' },
-    { icon: 'bot', title: 'Automatiza tus mensajes con ManyChat', text: 'Crea flujos para comentarios, DMs y seguimiento.' },
-    { icon: 'book', title: 'Crea productos digitales', text: 'De una idea a un producto listo para vender.' },
-    { icon: 'repeat', title: 'Automatiza tareas repetitivas', text: 'Delega y sistematiza procesos de tu negocio.' },
+// ── 03 · TODO LO QUE HAY DENTRO DEL LAB
+// `icon`: nombre registrado en components/ui/Icon.tsx · `route`: aprende | crea | automatiza | crece
+export const lab = {
+  eyebrow: 'Todo lo que hay dentro del Lab 🧪',
+  title: 'No vienes solamente a aprender Claude.',
+  sub: 'Vienes a construir una forma más inteligente de crear, organizar y hacer crecer tu negocio.',
+  small: 'Aprende a utilizar la inteligencia artificial como parte de tu equipo y convierte tareas que hoy haces manualmente en sistemas mucho más simples.',
+
+  // Bloque 1 — resultados
+  achieveTitle: 'Imagina poder hacer todo esto…',
+  achievements: [
+    'Tener tu semana y calendario organizados.',
+    'Convertir Claude en parte de tu equipo.',
+    'Saber qué contenido crear sin quedarte en blanco.',
+    'Crear Reels, carruseles, Stories y guiones más rápido.',
+    'Llegar a CapCut sabiendo exactamente cómo editar tu video.',
+    'Crear diseños profesionales con Claude + Canva.',
+    'Auditar tu Instagram y saber qué mejorar.',
+    'Tener emails y secuencias listas para enviar.',
+    'Crear conversaciones de venta para WhatsApp.',
+    'Automatizar mensajes y seguimientos con ManyChat.',
+    'Convertir tu Beacons en una página más estratégica.',
+    'Crear productos digitales desde una idea.',
+    'Delegarle tareas repetitivas a Claude.',
+    'Automatizar partes de tu negocio.',
+    'Organizar mejor tus ventas y seguimientos.',
   ],
-  more: 'Y nuevas clases se van agregando a Grow Lab.',
-  moreSmall: 'Porque las herramientas cambian. Grow Lab también evoluciona.',
+  achievePunch: ['Menos tiempo pensando cómo hacerlo.', 'Más tiempo ejecutando.'],
+
+  // Bloque 2 — clases (agrega o quita objetos y la numeración se ajusta sola)
+  routeTitle: 'Tu ruta dentro de Grow Lab',
+  classes: [
+    { icon: 'calendar', route: 'aprende', title: 'Organiza tu calendario con Claude', text: 'Planifica tu semana, prioridades y tareas.' },
+    { icon: 'users', route: 'aprende', title: 'Convierte Claude en tu equipo', text: 'Enséñale tu negocio y aprende a delegarle funciones.' },
+    { icon: 'sparkles', route: 'crea', title: 'Crea contenido más rápido', text: 'Ideas, hooks, Reels, carruseles, Stories y planificación.' },
+    { icon: 'video', route: 'crea', title: 'Edita tus videos con Claude', text: 'Guiones, tomas, B-roll y plan de edición para CapCut.' },
+    { icon: 'palette', route: 'crea', title: 'Diseña en minutos con Claude + Canva', text: 'Posts, carruseles, presentaciones, guías y recursos digitales.' },
+    { icon: 'search', route: 'crea', title: 'Audita tu Instagram', text: 'Analiza tu perfil y crea un plan de mejora.' },
+    { icon: 'mail', route: 'automatiza', title: 'Automatiza tus emails', text: 'Crea newsletters, secuencias, promociones y follow-ups.' },
+    { icon: 'link', route: 'automatiza', title: 'Haz que tu Beacons venda mejor', text: 'Organiza tu página, ofertas, productos y llamadas a la acción.' },
+    { icon: 'message', route: 'automatiza', title: 'Vende por WhatsApp con Claude', text: 'Crea respuestas, seguimientos y conversaciones de venta.' },
+    { icon: 'bot', route: 'automatiza', title: 'Automatiza tus mensajes con ManyChat', text: 'Crea automatizaciones para comentarios, DMs, leads y ventas.' },
+    { icon: 'book', route: 'crea', title: 'Crea productos digitales', text: 'Convierte tus conocimientos e ideas en productos que puedas vender.' },
+    { icon: 'listChecks', route: 'automatiza', title: 'Dale tareas a Claude', text: 'Aprende a delegarle tareas y procesos de tu negocio.' },
+    { icon: 'repeat', route: 'automatiza', title: 'Automatiza tareas repetitivas', text: 'Convierte actividades frecuentes en sistemas que te ahorren tiempo.' },
+    { icon: 'trending', route: 'crece', title: 'Mejora tus ventas con Claude', text: 'Crea ofertas, follow-ups, respuestas a objeciones y estrategias de conversión.' },
+  ],
+  routeMore: 'Y nuevas clases se van agregando a Grow Lab.',
+
+  // Bloque 3 — entregables
+  takeawayTitle: ['No terminas con más información.', 'Terminas con cosas hechas.'],
+  takeawayIntro: 'Al finalizar las diferentes clases podrás haber construido:',
+  takeaways: [
+    'Tu contexto de negocio para Claude',
+    'Tu sistema de organización semanal',
+    'Tu calendario de contenido',
+    'Tus guiones de Reels',
+    'Tu plan de edición',
+    'Tu sistema visual',
+    'Tu auditoría de Instagram',
+    'Tus secuencias de email',
+    'Tu estrategia de Beacons',
+    'Tus conversaciones de WhatsApp',
+    'Tus automatizaciones de ManyChat',
+    'Tu producto digital',
+    'Tus tareas delegadas',
+    'Tus procesos automatizados',
+    'Tu sistema de ventas',
+  ],
+
+  // Bloque 4 — por dónde empezar
+  startTitle: 'Empieza por lo que tu negocio necesita hoy.',
+  startCopy: [
+    'No necesitas implementar todas las herramientas al mismo tiempo.',
+    'Puedes entrar a Grow Lab, identificar qué área de tu negocio necesita más ayuda y comenzar por ahí.',
+  ],
+  startPaths: [
+    { q: '¿Necesitas contenido?', a: 'Empieza por contenido.' },
+    { q: '¿Pierdes demasiado tiempo organizándote?', a: 'Empieza por Claude + Calendar.' },
+    { q: '¿Tienes audiencia pero no estás vendiendo?', a: 'Empieza por ventas, WhatsApp y automatizaciones.' },
+    { q: '¿Quieres crear una nueva fuente de ingresos?', a: 'Empieza por productos digitales.' },
+  ],
+  startPunch: 'Grow Lab crece contigo.',
+
+  // Cierre de la sección
+  bandTitle: ['Tu negocio no necesita más caos.', 'Necesita sistemas.'],
+} as const;
+
+export const routeLabels = {
+  aprende: { label: 'Aprende', chip: 'bg-lavender' },
+  crea: { label: 'Crea', chip: 'bg-butter' },
+  automatiza: { label: 'Automatiza', chip: 'bg-warm' },
+  crece: { label: 'Crece', chip: 'bg-orange' },
 } as const;
 
 // ── 04 · PARA QUIÉN ES

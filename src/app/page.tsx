@@ -1,7 +1,7 @@
 import { Navbar } from '@/components/sections/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { Problem } from '@/components/sections/Problem';
-import { Learn } from '@/components/sections/Learn';
+import { Lab } from '@/components/sections/Lab';
 import { ForYou } from '@/components/sections/ForYou';
 import { Founder } from '@/components/sections/Founder';
 import { Testimonials } from '@/components/sections/Testimonials';
@@ -27,7 +27,7 @@ export default function Home() {
       <main id="main">
         <Hero />          {/* 01 */}
         <Problem />       {/* 02 */}
-        <Learn />         {/* 03 */}
+        <Lab />           {/* 03 · Todo lo que hay dentro del Lab */}
         <ForYou />        {/* 04 */}
         <Founder />       {/* 05 */}
         <Testimonials />  {/* 06 */}
