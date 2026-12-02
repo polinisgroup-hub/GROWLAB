@@ -24,7 +24,9 @@ export function SystemWheel() {
     if (!el) return;
     const ro = new ResizeObserver(([e]) => {
       const w = e.contentRect.width;
-      setRadius(Math.max(105, Math.min(170, Math.floor((w - ITEM) / 2) - 6)));
+      // radio mínimo para que los logos no se monten según cuántos haya
+      const minR = Math.ceil((systemItems.length * (ITEM + 8)) / (2 * Math.PI));
+      setRadius(Math.max(minR, Math.min(175, Math.floor((w - ITEM) / 2) - 6)));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -36,7 +38,7 @@ export function SystemWheel() {
   let active = 0;
   systemItems.forEach((_, i) => { if (dist(i * step + rotation) < dist(active * step + rotation)) active = i; });
   const current = systemItems[active];
-  const centerSize = Math.round(radius * 1.05);
+  const centerSize = Math.round(radius * 0.95);
 
   return (
     <div ref={wrap} className="flex w-full flex-col items-center">
