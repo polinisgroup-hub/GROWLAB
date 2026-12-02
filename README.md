@@ -24,7 +24,7 @@ npm run build    # genera el sitio estático en /out
 
 - **Comunidad / clases en vivo:** están en `offer.includes` con `enabled: false`. Cámbialos a `true` cuando estén confirmados.
 - **Foto de Natasha:** guárdala en `public/` (ej. `public/natasha.jpg`) y pon `photo: '/natasha.jpg'` en `founder` (`landing.ts`).
-- **Logos de la rueda:** los de `public/logos/` son provisionales. Reemplázalos por los oficiales con el mismo nombre de archivo (o cambia `image` en `system.ts`). Formato cuadrado, mínimo 160×160 px.
+- **Logos de la rueda:** en `public/logos/` (WebP 400×400). Para cambiar uno, reemplaza el archivo con el mismo nombre o cambia `image` en `system.ts`. `claude.webp` es el logo del centro.
 - **Testimonios reales:** reemplaza los placeholders y quita `placeholder: true`.
 
 ## Estructura de la landing (funnel)
