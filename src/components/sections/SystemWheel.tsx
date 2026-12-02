@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import OrbitalImageWheel from '@/components/ui/orbital-image-wheel';
 import { systemItems } from '@/content/system';
-import { Asterisk } from '../ui/Symbols';
 
 const ITEM = 80; // tamaño de cada logo (igual que en el componente)
 
@@ -25,7 +24,7 @@ export function SystemWheel() {
     const ro = new ResizeObserver(([e]) => {
       const w = e.contentRect.width;
       // radio mínimo para que los logos no se monten según cuántos haya
-      const minR = Math.ceil((systemItems.length * (ITEM + 8)) / (2 * Math.PI));
+      const minR = Math.ceil((systemItems.length * (ITEM + 4)) / (2 * Math.PI));
       setRadius(Math.max(minR, Math.min(175, Math.floor((w - ITEM) / 2) - 6)));
     });
     ro.observe(el);
@@ -38,7 +37,7 @@ export function SystemWheel() {
   let active = 0;
   systemItems.forEach((_, i) => { if (dist(i * step + rotation) < dist(active * step + rotation)) active = i; });
   const current = systemItems[active];
-  const centerSize = Math.round(radius * 0.95);
+  const centerSize = Math.round(radius * 0.92);
 
   return (
     <div ref={wrap} className="flex w-full flex-col items-center">
@@ -46,14 +45,12 @@ export function SystemWheel() {
         {/* anillo de órbita */}
         <div aria-hidden className="pointer-events-none absolute rounded-full border-2 border-dashed border-purple/15"
           style={{ inset: ITEM / 2 }} />
-        {/* centro: Claude */}
-        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-white/70 text-center shadow-[0_30px_70px_-30px_rgba(35,0,63,.55)] ring-1 ring-purple/10 backdrop-blur-md"
-          style={{ width: centerSize, height: centerSize }}>
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-orange text-purple sm:h-14 sm:w-14">
-            <Asterisk className="h-6 w-6 sm:h-7 sm:w-7" />
-          </span>
-          <span className="mt-2 font-display text-lg font-bold sm:text-xl">Claude</span>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-purple/55">tu equipo</span>
+        {/* centro: logo de Claude */}
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+          style={{ width: centerSize }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logos/claude.webp" alt="" width={420} height={420} className="h-auto w-full drop-shadow-[0_24px_30px_rgba(35,0,63,.28)]" />
+          <span className="-mt-1 rounded-full bg-purple px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-butter">Tu equipo</span>
         </div>
 
         <OrbitalImageWheel

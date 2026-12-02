@@ -2,7 +2,7 @@
  * SISTEMA GROW LAB — rueda orbital de herramientas (sección "Qué vas a aprender").
  * ------------------------------------------------------------------
  * Logos en /public/logos/. Formato cuadrado (mín. 160×160), se recortan en círculo.
- * Oficiales: canva, instagram, facebook, meta, whatsapp (.webp)
+ * Oficiales: canva, instagram, facebook, meta, whatsapp, chatgpt (.webp) · claude.webp va en el centro
  * PROVISIONALES (reemplazar): productos-digitales, beacons, manychat, email (.svg)
  */
 import type { OrbitalImageWheelItem } from '@/components/ui/orbital-image-wheel';
@@ -20,5 +20,6 @@ export const systemItems: SystemItem[] = [
   { id: 'facebook', label: 'Facebook', alt: 'Logo de Facebook', image: '/logos/facebook.webp', text: 'Tu contenido, aprovechado también en Facebook.' },
   { id: 'manychat', label: 'ManyChat', alt: 'Logo de ManyChat', image: '/logos/manychat.svg', text: 'Comentarios y DMs que se responden solos.' },
   { id: 'meta', label: 'Meta', alt: 'Logo de Meta', image: '/logos/meta.webp', text: 'Instagram, Facebook y WhatsApp trabajando juntos.' },
+  { id: 'chatgpt', label: 'ChatGPT', alt: 'Logo de ChatGPT', image: '/logos/chatgpt.webp', text: 'Si ya lo usas, aprende a sacarle más provecho junto a Claude.' },
   { id: 'email', label: 'Email', alt: 'Email marketing', image: '/logos/email.svg', text: 'Secuencias y newsletters que trabajan por ti.' },
 ];
