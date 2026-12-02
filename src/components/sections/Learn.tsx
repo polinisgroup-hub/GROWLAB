@@ -11,12 +11,12 @@ export function Learn() {
     <section id="aprender" className="section">
       <div className="container-page">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-10">
-          <div className="reveal">
+          <div className="reveal min-w-0">
             <Eyebrow>Qué vas a aprender</Eyebrow>
             <h2 className="h-section mt-5 text-balance">{learn.title}</h2>
             <p className="lead mt-5 max-w-md">{systemTitle}</p>
           </div>
-          <div className="reveal" style={{ ['--d' as string]: '120ms' }}>
+          <div className="reveal min-w-0" style={{ ['--d' as string]: '120ms' }}>
             <SystemWheel />
           </div>
         </div>

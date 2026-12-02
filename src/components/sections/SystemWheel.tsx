@@ -16,6 +16,7 @@ const dist = (a: number) => { const d = norm(a); return Math.min(d, 360 - d); };
 export function SystemWheel() {
   const wrap = useRef<HTMLDivElement>(null);
   const [radius, setRadius] = useState(150);
+  const [scale, setScale] = useState(1);
   const [rotation, setRotation] = useState(0);
 
   useEffect(() => {
@@ -25,7 +26,10 @@ export function SystemWheel() {
       const w = e.contentRect.width;
       // radio mínimo para que los logos no se monten según cuántos haya
       const minR = Math.ceil((systemItems.length * (ITEM + 4)) / (2 * Math.PI));
-      setRadius(Math.max(minR, Math.min(175, Math.floor((w - ITEM) / 2) - 6)));
+      const r = Math.max(minR, Math.min(175, Math.floor((w - ITEM) / 2) - 6));
+      setRadius(r);
+      // si la rueda no cabe (móviles estrechos), se escala entera en vez de encimar logos
+      setScale(Math.min(1, w / (r * 2 + ITEM)));
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -38,10 +42,12 @@ export function SystemWheel() {
   systemItems.forEach((_, i) => { if (dist(i * step + rotation) < dist(active * step + rotation)) active = i; });
   const current = systemItems[active];
   const centerSize = Math.round(radius * 0.92);
+  const diameter = radius * 2 + ITEM;
 
   return (
     <div ref={wrap} className="flex w-full flex-col items-center">
-      <div className="relative isolate">
+      <div style={{ width: diameter * scale, height: diameter * scale }}>
+      <div className="relative isolate origin-top-left" style={{ transform: scale < 1 ? `scale(${scale})` : undefined }}>
         {/* anillo de órbita */}
         <div aria-hidden className="pointer-events-none absolute rounded-full border-2 border-dashed border-purple/15"
           style={{ inset: ITEM / 2 }} />
@@ -62,6 +68,7 @@ export function SystemWheel() {
           onRotationChange={onRotation}
           className="isolate touch-pan-y [&>button]:bg-white [&>button]:ring-4 [&>button]:ring-white/80"
         />
+      </div>
       </div>
 
       <div className="mt-6 min-h-[64px] text-center" aria-hidden>
