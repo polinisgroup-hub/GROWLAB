@@ -185,9 +185,9 @@ export const offer = {
     { label: '[COMUNIDAD — SI APLICA]', enabled: false },
     { label: '[CLASES EN VIVO — SI APLICA]', enabled: false },
   ],
-  price: '[PRECIO]',
+  price: '$97',
   /** Ej. 'Pago único', 'Mensual', 'Anual'. Déjalo en '' para ocultarlo. */
-  priceNote: '[PAGO ÚNICO / MENSUAL / ANUAL]',
+  priceNote: 'USD · Pago único',
 };
 
 // ── 08 · CIERRE

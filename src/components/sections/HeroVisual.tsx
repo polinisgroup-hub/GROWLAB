@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
-import { ClaudeMascot } from '../ui/ClaudeMascot';
+import { FlorMascot } from '../ui/FlorMascot';
 import { Asterisk, Sparkle } from '../ui/Symbols';
 
 /**
- * Visual del hero: la mascota de Claude al centro mira, una por una,
+ * Visual del hero: la florecita (mascota oficial de Grow Lab) al centro mira, una por una,
  * las tarjetas de su alrededor (Claude · contenido/Canva · automatización · semana).
  * La tarjeta que está mirando se ilumina. Con "reducir movimiento" queda quieta.
  */
@@ -47,9 +47,9 @@ export function HeroVisual() {
       <Asterisk className="absolute right-[4%] top-[42%] h-6 w-6 animate-spin-slow text-purple-600/60" />
       <Sparkle className="absolute bottom-[4%] left-[44%] h-6 w-6 animate-float text-warm" />
 
-      {/* centro: mascota de Claude */}
+      {/* centro: mascota oficial */}
       <div className="absolute left-1/2 top-1/2 grid h-[54%] w-[54%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-aura-butter shadow-[0_30px_80px_-20px_rgba(255,157,33,.6)] ring-8 ring-white/70">
-        <ClaudeMascot look={look} blink={blink} className="h-[86%] w-[86%] drop-shadow-[0_14px_18px_rgba(35,0,63,.22)]" />
+        <FlorMascot look={look} blink={blink} className="h-[84%] w-[84%] drop-shadow-[0_14px_18px_rgba(35,0,63,.22)]" />
       </div>
 
       <div aria-hidden>
