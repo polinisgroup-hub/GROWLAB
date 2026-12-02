@@ -56,7 +56,7 @@ export function SystemWheel() {
           style={{ width: centerSize }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logos/claude.webp" alt="" width={420} height={420} className="h-auto w-full drop-shadow-[0_24px_30px_rgba(35,0,63,.28)]" />
-          <span className="-mt-1 rounded-full bg-purple px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-butter">Claude · tu equipo</span>
+          <span className="-mt-1 whitespace-nowrap rounded-full bg-purple px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-butter">Claude · tu equipo</span>
         </div>
 
         <OrbitalImageWheel
