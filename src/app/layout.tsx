@@ -1,0 +1,33 @@
+import type { Metadata, Viewport } from 'next';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/700.css';
+import '@fontsource/caveat/600.css';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import './globals.css';
+import { site } from '@/content/site';
+
+export const metadata: Metadata = {
+  title: `Grow Lab · Deja de hacerlo todo sola · by ${site.creator}`,
+  description: site.description,
+  openGraph: {
+    title: 'Grow Lab · Deja de hacerlo todo sola',
+    description: site.description,
+    type: 'website',
+    locale: 'es_ES',
+  },
+};
+
+export const viewport: Viewport = { themeColor: '#23003F', width: 'device-width', initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es">
+      <body>{children}</body>
+    </html>
+  );
+}
