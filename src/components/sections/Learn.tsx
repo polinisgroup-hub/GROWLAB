@@ -1,6 +1,8 @@
 import { learn } from '@/content/landing';
 import { Eyebrow } from '../ui/Eyebrow';
 import { Icon } from '../ui/Icon';
+import { SystemWheel } from './SystemWheel';
+import { systemTitle } from '@/content/system';
 
 const chip = ['bg-lavender', 'bg-butter', 'bg-warm', 'bg-orange'];
 
@@ -8,9 +10,15 @@ export function Learn() {
   return (
     <section id="aprender" className="section">
       <div className="container-page">
-        <div className="reveal max-w-3xl">
-          <Eyebrow>Qué vas a aprender</Eyebrow>
-          <h2 className="h-section mt-5 text-balance">{learn.title}</h2>
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-10">
+          <div className="reveal">
+            <Eyebrow>Qué vas a aprender</Eyebrow>
+            <h2 className="h-section mt-5 text-balance">{learn.title}</h2>
+            <p className="lead mt-5 max-w-md">{systemTitle}</p>
+          </div>
+          <div className="reveal" style={{ ['--d' as string]: '120ms' }}>
+            <SystemWheel />
+          </div>
         </div>
 
         <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">

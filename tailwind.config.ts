@@ -16,6 +16,8 @@ const config: Config = {
         butter: '#FFE7A0',
         cream: '#FFEED9',
         warm: '#FF9D21',
+        /* Alias que usan componentes externos (ej. orbital-image-wheel). Mapeados a la paleta oficial. */
+        brand: { DEFAULT: '#F94500', light: '#FF9D21', lighter: '#FFE7A0', secondary: '#BCACCE' },
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],

@@ -20,9 +20,11 @@ npm run build    # genera el sitio estático en /out
 | Textos de todas las secciones, lista de clases, para quién es, bio de Natasha, **precio** y qué incluye la oferta | `src/content/landing.ts` |
 | Testimonios (foto, nombre, resultado, texto, etiqueta) | `src/content/testimonials.ts` |
 | Preguntas frecuentes | `src/content/faqs.ts` |
+| Rueda del sistema (Canva, Instagram, Productos digitales, Beacons, ManyChat, Email) | `src/content/system.ts` + logos en `public/logos/` |
 
 - **Comunidad / clases en vivo:** están en `offer.includes` con `enabled: false`. Cámbialos a `true` cuando estén confirmados.
 - **Foto de Natasha:** guárdala en `public/` (ej. `public/natasha.jpg`) y pon `photo: '/natasha.jpg'` en `founder` (`landing.ts`).
+- **Logos de la rueda:** los de `public/logos/` son provisionales. Reemplázalos por los oficiales con el mismo nombre de archivo (o cambia `image` en `system.ts`). Formato cuadrado, mínimo 160×160 px.
 - **Testimonios reales:** reemplaza los placeholders y quita `placeholder: true`.
 
 ## Estructura de la landing (funnel)
