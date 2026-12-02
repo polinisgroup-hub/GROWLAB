@@ -104,6 +104,16 @@
     radial-gradient(120% 75% at 50% 118%, #FF9D21 0%, rgba(255,157,33,.75) 18%, rgba(255,217,149,.75) 38%, rgba(255,231,160,.35) 55%, rgba(255,249,242,0) 72%);
 }
 
+/* Muro de testimonios: columnas que suben solas, con desvanecido arriba y abajo */
+.wall { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); }
+.wall-col { animation: wall-up var(--wall-duration, 50s) linear infinite; will-change: transform; }
+.wall:hover .wall-col { animation-play-state: paused; }
+@keyframes wall-up { to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .wall-col { animation: none !important; }
+  .wall > div, .wall > div > div { overflow-y: auto !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }

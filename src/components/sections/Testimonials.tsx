@@ -1,98 +1,83 @@
-'use client';
 /* eslint-disable @next/next/no-img-element */
-import { useRef, useState, useEffect, useCallback } from 'react';
-import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
-import { testimonials } from '@/content/testimonials';
+import { testimonialWall, testimonialsHeadingSub, type WallItem, type ChatTestimonial } from '@/content/testimonials';
 import { testimonialsHeading } from '@/content/landing';
 import { Eyebrow } from '../ui/Eyebrow';
 
-const bgs = ['bg-white', 'bg-butter', 'bg-lavender'];
+/**
+ * Muro de testimonios (mismo formato que la landing del Taller Canva + Claude):
+ * columnas de capturas y burbujas de WhatsApp que se desplazan solas hacia arriba.
+ * Se pausa al pasar el mouse; con "reducir movimiento" queda quieto y se puede hacer scroll.
+ */
+function ChatBubble({ c }: { c: ChatTestimonial }) {
+  return (
+    <div className="relative max-w-full rounded-2xl rounded-tl-md bg-white p-3 text-left text-[#111B21] shadow-sm">
+      {c.name && <p className="mb-1 text-[13px] font-semibold" style={{ color: c.color ?? '#23003F' }}>{c.name}</p>}
+      {c.replyTo && (
+        <div className="mb-2 rounded-md border-l-4 border-[#B88A3E] bg-[#F3F3F3] px-2.5 py-1.5">
+          <p className="text-[12px] font-semibold text-[#8C6A30]">{c.replyTo.author}</p>
+          <p className="line-clamp-2 text-[12px] text-[#54656F]">{c.replyTo.text}</p>
+        </div>
+      )}
+      <p className="whitespace-pre-line text-[14px] leading-[1.42]">{c.text}</p>
+      {c.time && <p className="mt-1 text-right text-[11px] text-[#667781]">{c.time}</p>}
+      {c.reaction && (
+        <span className="absolute -bottom-3 left-3 rounded-full bg-white px-1.5 py-0.5 text-[12px] shadow ring-1 ring-black/5">{c.reaction}</span>
+      )}
+    </div>
+  );
+}
 
-/** Carrusel con scroll-snap: se desliza con el dedo en móvil y con flechas en desktop. */
+function Card({ item, hidden }: { item: WallItem; hidden?: boolean }) {
+  const tall = item.type === 'captura' && item.h > item.w * 1.5;
+  return (
+    <li aria-hidden={hidden || undefined} className={`mb-5 flex items-center justify-center rounded-[26px] bg-purple-950 ${tall ? 'p-0' : 'px-5 py-8'} shadow-[0_24px_50px_-28px_rgba(35,0,63,.8)]`}>
+      {item.type === 'captura' ? (
+        <img src={item.src} alt={item.alt} width={item.w} height={item.h} loading="lazy" decoding="async"
+          className={`h-auto w-full ${tall ? 'rounded-[26px]' : 'max-w-[340px] rounded-xl'}`} />
+      ) : (
+        <ChatBubble c={item} />
+      )}
+    </li>
+  );
+}
+
+function Column({ items, duration, className = '' }: { items: WallItem[]; duration: number; className?: string }) {
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      {/* la lista va duplicada para que el desplazamiento sea continuo */}
+      <ul className="wall-col flex flex-col" style={{ ['--wall-duration' as string]: `${duration}s` }}>
+        {[...items, ...items].map((it, i) => (
+          <Card key={i} item={it} hidden={i >= items.length} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Testimonials() {
-  const track = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-
-  const update = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    const cards = Array.from(el.children) as HTMLElement[];
-    const center = el.scrollLeft + el.clientWidth / 2;
-    let best = 0;
-    cards.forEach((c, i) => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - center) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - center)) best = i; });
-    setActive(best);
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, []);
-
-  useEffect(() => { update(); window.addEventListener('resize', update); return () => window.removeEventListener('resize', update); }, [update]);
-
-  const go = (dir: number) => {
-    const el = track.current;
-    if (!el) return;
-    const card = el.children[0] as HTMLElement;
-    el.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: 'smooth' });
-  };
-
-  if (!testimonials.length) return null;
+  if (!testimonialWall.length) return null;
+  const cols: WallItem[][] = [[], [], []];
+  testimonialWall.forEach((t, i) => cols[i % 3].push(t));
 
   return (
     <section id="testimonios" className="section overflow-hidden">
       <div className="container-page">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="reveal max-w-2xl">
-            <Eyebrow tone="purple">{testimonialsHeading.eyebrow}</Eyebrow>
-            <h2 className="h-section mt-5 text-balance">{testimonialsHeading.title}</h2>
-          </div>
-          <div className="hidden gap-2 lg:flex">
-            <button type="button" onClick={() => go(-1)} disabled={!canPrev} aria-label="Testimonio anterior" className="grid h-12 w-12 place-items-center rounded-full border-2 border-purple transition-colors hover:bg-purple hover:text-cream disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-purple">
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-            <button type="button" onClick={() => go(1)} disabled={!canNext} aria-label="Siguiente testimonio" className="grid h-12 w-12 place-items-center rounded-full border-2 border-purple transition-colors hover:bg-purple hover:text-cream disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-purple">
-              <ArrowRight className="h-5 w-5" />
-            </button>
+        <div className="reveal mx-auto max-w-3xl text-center">
+          <Eyebrow className="justify-center">{testimonialsHeading.eyebrow}</Eyebrow>
+          <h2 className="h-section mt-5 text-balance">{testimonialsHeading.title}</h2>
+          <p className="lead mx-auto mt-4 max-w-xl">{testimonialsHeadingSub}</p>
+        </div>
+
+        <div className="wall reveal relative mt-12 h-[640px] sm:h-[760px]">
+          {/* móvil: una columna con todos */}
+          <Column items={testimonialWall} duration={testimonialWall.length * 6} className="h-full md:hidden" />
+          {/* desktop: tres columnas a distinto ritmo */}
+          <div className="hidden h-full grid-cols-3 gap-5 md:grid">
+            <Column items={cols[0]} duration={46} className="h-full" />
+            <Column items={cols[1]} duration={58} className="h-full" />
+            <Column items={cols[2]} duration={52} className="h-full" />
           </div>
         </div>
-      </div>
-
-      <ul
-        ref={track}
-        onScroll={update}
-        aria-label="Testimonios"
-        className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:px-6 lg:px-[max(2rem,calc((100vw-1200px)/2+2rem))] [&::-webkit-scrollbar]:hidden"
-      >
-        {testimonials.map((t, i) => (
-          <li key={i} className={`relative flex w-[85%] shrink-0 snap-center flex-col rounded-[26px] p-6 shadow-[0_24px_50px_-30px_rgba(35,0,63,.6)] sm:w-[420px] sm:p-8 ${bgs[i % bgs.length]}`}>
-            <div className="flex items-center justify-between gap-3">
-              {t.tag && <span className="tag bg-purple text-cream">{t.tag}</span>}
-              {t.placeholder && <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-purple/50">Ejemplo</span>}
-            </div>
-            <Quote aria-hidden className="mt-6 h-8 w-8 text-orange" />
-            <blockquote className="mt-3 flex-1 font-display text-xl font-semibold leading-snug sm:text-2xl">“{t.quote}”</blockquote>
-            {t.result && <p className="mt-6 inline-block self-start rounded-full bg-orange px-3 py-1 text-sm font-bold">{t.result}</p>}
-            <figcaption className="mt-6 flex items-center gap-3 border-t-2 border-purple/10 pt-5">
-              {t.photo ? (
-                <img src={t.photo} alt="" className="h-12 w-12 rounded-full object-cover" loading="lazy" />
-              ) : (
-                <span aria-hidden className="grid h-12 w-12 place-items-center rounded-full bg-purple font-display text-lg font-bold text-butter">
-                  {t.name.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '').charAt(0) || '★'}
-                </span>
-              )}
-              <span>
-                <span className="block font-bold">{t.name}</span>
-                {t.role && <span className="text-sm text-purple/65">{t.role}</span>}
-              </span>
-            </figcaption>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-4 flex justify-center gap-2" aria-hidden>
-        {testimonials.map((_, i) => (
-          <span key={i} className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-purple' : 'w-2 bg-purple/30'}`} />
-        ))}
       </div>
     </section>
   );
