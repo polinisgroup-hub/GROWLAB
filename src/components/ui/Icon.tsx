@@ -1,9 +1,10 @@
-import { Sparkles, Palette, Instagram, CalendarDays, Mail, MessageCircle, Bot, Link2, BookOpen, Lightbulb, Pencil, MousePointer2, Flower2 } from 'lucide-react';
+import {
+  CalendarDays, Users, Sparkles, Clapperboard, Palette, Search, Mail, Link2, MessageCircle, Bot, BookOpen, Repeat,
+} from 'lucide-react';
 
 const map = {
-  sparkles: Sparkles, palette: Palette, instagram: Instagram, calendar: CalendarDays, mail: Mail,
-  message: MessageCircle, bot: Bot, link: Link2, book: BookOpen, bulb: Lightbulb, pencil: Pencil,
-  cursor: MousePointer2, flower: Flower2,
+  calendar: CalendarDays, users: Users, sparkles: Sparkles, video: Clapperboard, palette: Palette, search: Search,
+  mail: Mail, link: Link2, message: MessageCircle, bot: Bot, book: BookOpen, repeat: Repeat,
 };
 export type IconName = keyof typeof map;
 

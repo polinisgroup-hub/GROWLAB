@@ -7,7 +7,7 @@ const styles: Record<Variant, string> = {
   // Morado sobre naranja: contraste 5.1:1 (AA)
   fire: 'bg-aura-fire text-purple shadow-[0_12px_40px_-12px_rgba(249,69,0,.7)] hover:shadow-[0_18px_50px_-12px_rgba(249,69,0,.9)]',
   butter: 'bg-butter text-purple hover:bg-cream',
-  ghost: 'border border-cream/30 text-cream hover:border-butter hover:text-butter',
+  ghost: 'border-2 border-purple/20 text-purple hover:border-orange hover:text-orange',
   dark: 'bg-purple text-cream hover:bg-purple-800',
 };
 

@@ -16,21 +16,20 @@ npm run build    # genera el sitio estático en /out
 
 | Qué quieres cambiar | Archivo |
 |---|---|
-| Precio, forma de pago, **link de checkout de Beacons**, textos de CTA | `src/content/site.ts` |
-| Rutas y módulos (agregar una clase nueva) | `src/content/modules.ts` |
-| **Nuevo en el Lab** (se actualiza cada mes) | `src/content/lab-updates.ts` |
+| **Link de compra (Beacons)** y textos de los botones | `src/content/site.ts` |
+| Textos de todas las secciones, lista de clases, para quién es, bio de Natasha, **precio** y qué incluye la oferta | `src/content/landing.ts` |
+| Testimonios (foto, nombre, resultado, texto, etiqueta) | `src/content/testimonials.ts` |
 | Preguntas frecuentes | `src/content/faqs.ts` |
-| Testimonios (la sección aparece sola cuando hay al menos uno) | `src/content/testimonials.ts` |
-| Problema, pilares, sistemas, para quién es, qué incluye, bio de Natasha | `src/content/sections.ts` |
 
-### Agregar una clase nueva
-Añade un objeto al array `modules` con su `route` (`aprende`, `crea`, `automatiza` o `crece`). La numeración, el color de la ruta, el contador de la biblioteca y el acordeón se generan solos. Usa `isNew: true` para mostrar la etiqueta NEW CLASS.
+- **Comunidad / clases en vivo:** están en `offer.includes` con `enabled: false`. Cámbialos a `true` cuando estén confirmados.
+- **Foto de Natasha:** guárdala en `public/` (ej. `public/natasha.jpg`) y pon `photo: '/natasha.jpg'` en `founder` (`landing.ts`).
+- **Testimonios reales:** reemplaza los placeholders y quita `placeholder: true`.
 
-### Qué incluye: comunidad, clases en vivo, sesiones y grabaciones
-Están en `includes` (`src/content/sections.ts`) con `confirmed: false`, así que no se muestran. Cámbialos a `true` cuando estén confirmados.
+## Estructura de la landing (funnel)
 
-### Foto de Natasha
-Guarda la foto en `public/` (ej. `public/natasha.jpg`) y pon `photo: '/natasha.jpg'` en `natasha` (`src/content/sections.ts`). Mientras sea `null` se muestra un marco con la mascota.
+1. Hero · 2. Problema · 3. Qué vas a aprender · 4. Para quién es · 5. Natasha · 6. Testimonios · 7. Oferta · 8. FAQ + cierre
+
+Incluye pantalla de carga con el trazado del logo (`src/components/ui/Preloader.tsx`) y fondo glow global en los colores de marca (`.glow-bg` en `globals.css`).
 
 ## Branding
 

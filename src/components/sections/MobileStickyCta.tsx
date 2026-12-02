@@ -10,7 +10,7 @@ export function MobileStickyCta() {
   useEffect(() => { ref.current?.toggleAttribute('inert', !show); }, [show]);
   useEffect(() => {
     const hero = document.getElementById('inicio');
-    const hide = ['oferta', 'final'].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const hide = ['oferta', 'cierre'].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const visible = new Set<string>();
     let pastHero = false;
     const update = () => setShow(pastHero && visible.size === 0);
@@ -30,7 +30,7 @@ export function MobileStickyCta() {
     <div
       aria-hidden={!show}
       ref={ref}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-cream/10 bg-purple/90 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-300 lg:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-purple/10 bg-[#FFF9F2]/85 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-300 lg:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}
     >
       <Button size="lg" className="w-full">{site.cta.primary}</Button>
     </div>

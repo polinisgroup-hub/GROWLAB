@@ -1,7 +1,7 @@
 /**
- * CONFIGURACIÓN GENERAL DE LA LANDING
+ * CONFIGURACIÓN GENERAL
  * ------------------------------------------------------------------
- * Aquí cambias precio, forma de pago, link de checkout y textos de CTA.
+ * Precio, forma de pago, link de compra y textos de los botones.
  * Todo lo que está entre [CORCHETES] es un placeholder pendiente.
  */
 
@@ -13,16 +13,8 @@ export const site = {
   description:
     'Aprende a utilizar Claude como parte de tu equipo para crear, organizar, vender y automatizar tu negocio de una manera mucho más inteligente.',
 
-  /** Link de compra en Beacons. Todos los CTAs de compra apuntan aquí. */
-  checkoutUrl: '[BEACONS_CHECKOUT_URL]',
-
-  offer: {
-    price: '[PRECIO]',
-    /** Ej: "Pago único", "Mensual", "Anual" */
-    paymentType: '[PAGO ÚNICO / MENSUAL / ANUAL]',
-    /** Nota corta opcional bajo el precio (déjala en '' para ocultarla) */
-    note: '',
-  },
+  /** Link de compra (Beacons). Todos los botones de compra apuntan aquí. */
+  checkoutUrl: '[LINK DE COMPRA / BEACONS]',
 
   cta: {
     primary: 'Quiero entrar a Grow Lab',
@@ -32,12 +24,11 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Qué aprenderás', href: '#pilares' },
-  { label: 'Clases', href: '#clases' },
-  { label: 'Cómo funciona', href: '#como-funciona' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Qué aprenderás', href: '#aprender' },
+  { label: 'Para quién es', href: '#para-ti' },
+  { label: 'Natasha', href: '#natasha' },
+  { label: 'Preguntas', href: '#faq' },
 ];
 
-/** true si el link de checkout todavía es un placeholder */
+/** true mientras el link de compra siga siendo un placeholder */
 export const checkoutPending = site.checkoutUrl.startsWith('[');

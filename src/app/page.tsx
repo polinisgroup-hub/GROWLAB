@@ -1,48 +1,39 @@
 import { Navbar } from '@/components/sections/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { Problem } from '@/components/sections/Problem';
-import { Possibility } from '@/components/sections/Possibility';
-import { Pillars } from '@/components/sections/Pillars';
-import { Modules } from '@/components/sections/Modules';
-import { BuildSystems } from '@/components/sections/BuildSystems';
-import { ForWho } from '@/components/sections/ForWho';
-import { Difference } from '@/components/sections/Difference';
-import { Platform } from '@/components/sections/Platform';
-import { LabUpdates } from '@/components/sections/LabUpdates';
-import { Includes } from '@/components/sections/Includes';
-import { Natasha } from '@/components/sections/Natasha';
+import { Learn } from '@/components/sections/Learn';
+import { ForYou } from '@/components/sections/ForYou';
+import { Founder } from '@/components/sections/Founder';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { Offer } from '@/components/sections/Offer';
 import { Faq } from '@/components/sections/Faq';
-import { FinalCta } from '@/components/sections/FinalCta';
+import { Closing } from '@/components/sections/Closing';
 import { Footer } from '@/components/sections/Footer';
 import { MobileStickyCta } from '@/components/sections/MobileStickyCta';
 import { RevealRoot } from '@/components/ui/Reveal';
+import { Preloader } from '@/components/ui/Preloader';
 
+/**
+ * Funnel: Qué es → Qué me ayuda a hacer → Es para mí → Quién es Natasha → Resultados → Precio → Comprar.
+ */
 export default function Home() {
   return (
     <>
+      <Preloader />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-butter focus:px-4 focus:py-2 focus:text-purple">
         Saltar al contenido
       </a>
       <Navbar />
       <main id="main">
-        <Hero />
-        <Problem />
-        <Possibility />
-        <Pillars />
-        <Modules />
-        <BuildSystems />
-        <ForWho />
-        <Difference />
-        <Platform />
-        <LabUpdates />
-        <Includes />
-        <Natasha />
-        <Testimonials />
-        <Offer />
-        <Faq />
-        <FinalCta />
+        <Hero />          {/* 01 */}
+        <Problem />       {/* 02 */}
+        <Learn />         {/* 03 */}
+        <ForYou />        {/* 04 */}
+        <Founder />       {/* 05 */}
+        <Testimonials />  {/* 06 */}
+        <Offer />         {/* 07 */}
+        <Faq />           {/* 08 */}
+        <Closing />
       </main>
       <Footer />
       <MobileStickyCta />
