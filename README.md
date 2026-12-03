@@ -18,7 +18,7 @@ npm run build    # genera el sitio estático en /out
 |---|---|
 | **Link de compra (Beacons)** y textos de los botones | `src/content/site.ts` |
 | Textos de todas las secciones, **Todo lo que hay dentro del Lab** (logros, clases, carpetas, por dónde empezar), para quién es, bio de Natasha, **precio** y qué incluye la oferta | `src/content/landing.ts` |
-| Testimonios: muro de capturas (en `public/testimonios/`) y burbujas de WhatsApp con el texto original | `src/content/testimonials.ts` |
+| Testimonios (mensajes de WhatsApp en tarjetas blancas, texto original de las alumnas) | `src/content/testimonials.ts` |
 | Preguntas frecuentes | `src/content/faqs.ts` |
 | Tarjetas de bolsillo "Así se ve por dentro" (ejemplos de lo que Claude prepara) | arrays `CONTENT_DECK`, `FLOW_DECK` y `COPY_DECK` en `src/components/ui/pocket-assistant-cards.tsx` |
 | Rueda del sistema (Canva, Instagram, Productos digitales, Beacons, ManyChat, Email) | `src/content/system.ts` + logos en `public/logos/` |
