@@ -75,6 +75,8 @@ export const lab = {
     { icon: 'listChecks', route: 'automatiza', title: 'Dale tareas a Claude', text: 'Aprende a delegarle tareas y procesos de tu negocio.' },
     { icon: 'repeat', route: 'automatiza', title: 'Automatiza tareas repetitivas', text: 'Convierte actividades frecuentes en sistemas que te ahorren tiempo.' },
     { icon: 'trending', route: 'crece', title: 'Mejora tus ventas con Claude', text: 'Crea ofertas, follow-ups, respuestas a objeciones y estrategias de conversión.' },
+    { icon: 'briefcase', route: 'crea', title: 'Crea tu portafolio con Claude', text: 'Muestra tu trabajo en un portafolio profesional que te ayude a conseguir clientes.' },
+    { icon: 'wallet', route: 'crece', title: 'Cuánto cobrar como Community Manager', text: 'Define tus precios, paquetes y propuestas para cobrar con seguridad.' },
   ],
   routeMore: 'Y nuevas clases se van agregando a Grow Lab.',
 
@@ -150,7 +152,9 @@ export const forYou = {
 // ── 05 · NATASHA
 export const founder = {
   /** Ruta de la foto en /public, ej. '/natasha.jpg'. Mientras sea null se muestra el marco con la mascota. */
-  photo: null as string | null,
+  photo: '/brand/natasha.webp' as string | null,
+  /** Texto alternativo de la foto */
+  photoAlt: 'Natasha Polini, creadora de Grow Lab',
   eyebrow: 'Detrás de Grow Lab',
   title: 'Hola, soy Natasha',
   paragraphs: [
@@ -186,8 +190,14 @@ export const offer = {
     { label: '[CLASES EN VIVO — SI APLICA]', enabled: false },
   ],
   price: '$97',
+  /** Precio regular, se muestra tachado. Déjalo en '' para ocultarlo. */
+  regularPrice: '$147',
+  /** Etiqueta sobre el precio. */
+  priceLabel: 'Precio de lanzamiento',
   /** Ej. 'Pago único', 'Mensual', 'Anual'. Déjalo en '' para ocultarlo. */
   priceNote: 'USD · Pago único',
+  /** Detalle del acceso bajo el precio. Déjalo en '' para ocultarlo. */
+  accessNote: '1 año de acceso · Sin mensualidades',
 };
 
 // ── 08 · CIERRE

@@ -35,8 +35,21 @@ export function Offer() {
             </ul>
 
             <div className="mt-8 border-t-2 border-dashed border-cream/15 pt-7 text-center">
-              <p className="font-display text-6xl font-bold tracking-[-0.04em] text-butter">{offer.price}</p>
+              {offer.priceLabel && (
+                <p className="mb-3 inline-flex rounded-full bg-orange px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-purple">{offer.priceLabel}</p>
+              )}
+              <p className="flex items-baseline justify-center gap-3">
+                {offer.regularPrice && (
+                  <span className="font-display text-3xl font-bold text-cream/45 line-through decoration-orange decoration-[3px]">
+                    <span className="sr-only">Precio regular: </span>{offer.regularPrice}
+                  </span>
+                )}
+                <span className="font-display text-6xl font-bold tracking-[-0.04em] text-butter">
+                  <span className="sr-only">Precio de lanzamiento: </span>{offer.price}
+                </span>
+              </p>
               {offer.priceNote && <p className="mt-2 font-mono text-xs uppercase tracking-[0.1em] text-cream/65">{offer.priceNote}</p>}
+              {offer.accessNote && <p className="mt-3 font-display text-[15px] font-semibold text-cream">{offer.accessNote}</p>}
             </div>
 
             <Button size="xl" className="mt-8 w-full !px-5" />

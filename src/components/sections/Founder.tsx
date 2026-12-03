@@ -13,7 +13,7 @@ export function Founder() {
           <div aria-hidden className="absolute -inset-4 rotate-3 rounded-[34px] bg-aura-fire" />
           <div className="grain relative aspect-[4/5] overflow-hidden rounded-[30px] bg-aura-cream">
             {founder.photo ? (
-              <img src={founder.photo} alt={`${site.creator}, fundadora de Grow Lab`} className="h-full w-full object-cover" loading="lazy" />
+              <img src={founder.photo} alt={founder.photoAlt} width={800} height={800} className="h-full w-full object-cover object-top" loading="lazy" />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center text-purple">
                 <Mascot className="w-3/5" alt="" />

@@ -24,7 +24,8 @@ npm run build    # genera el sitio estático en /out
 | Rueda del sistema (Canva, Instagram, Productos digitales, Beacons, ManyChat, Email) | `src/content/system.ts` + logos en `public/logos/` |
 
 - **Comunidad / clases en vivo:** están en `offer.includes` con `enabled: false`. Cámbialos a `true` cuando estén confirmados.
-- **Foto de Natasha:** guárdala en `public/` (ej. `public/natasha.jpg`) y pon `photo: '/natasha.jpg'` en `founder` (`landing.ts`).
+- **Foto de Natasha:** está en `public/brand/natasha.webp`. Para cambiarla, reemplaza ese archivo (mismo nombre) o cambia `photo` en `founder` (`landing.ts`).
+- **Precio:** `price`, `regularPrice` (tachado), `priceNote` y `accessNote` en `offer` (`landing.ts`).
 - **Logos de la rueda:** en `public/logos/` (WebP 400×400). Para cambiar uno, reemplaza el archivo con el mismo nombre o cambia `image` en `system.ts`. `claude.webp` es el logo del centro.
 
 ## Estructura de la landing (funnel)
